@@ -1,0 +1,40 @@
+# Publishes new stars. Once a day this job reads the catalogue that stardiscovery.ai publishes
+# (https://stardiscovery.ai/catalogue/manifest.json), adds the stars it has not published yet to this
+# repository and makes a release. Zenodo archives every release with its own DOI.
+name: Publish new stars
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # every day at 06:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the catalogue from stardiscovery.ai
+        id: update
+        run: python3 tools/update_catalogue.py --notes "$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and release
+        if: steps.update.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Version $VERSION"
+          git push
+          gh release create "v$VERSION" --title "Version $VERSION" --notes-file "$RUNNER_TEMP/notes.md"
