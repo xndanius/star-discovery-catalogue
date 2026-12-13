@@ -9,6 +9,7 @@ passed their checks and are published on stardiscovery.ai, it adds them here and
 ## Versions
 - Version 1, 12 December 2026: 12 stars, archived on Zenodo before this repository existed: https://doi.org/10.5281/zenodo.25124032
 - Version 2, 12 December 2026: 14 stars, 2 new.
+- Version 3, 13 December 2026: 17 stars, 3 new.
 <!-- The daily job adds each new version above this line. -->
 
 ## What this is
