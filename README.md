@@ -12,6 +12,7 @@ passed their checks and are published on stardiscovery.ai, it adds them here and
 - Version 3, 13 December 2026: 17 stars, 3 new.
 - Version 4, 13 December 2026: 23 stars, 6 new.
 - Version 5, 13 December 2026: 27 stars, 4 new.
+- Version 6, 13 December 2026: 30 stars, 3 new.
 <!-- The daily job adds each new version above this line. -->
 
 ## What this is
