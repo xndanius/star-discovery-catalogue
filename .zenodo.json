@@ -1,7 +1,7 @@
 {
   "title": "New eclipsing binary stars found in TESS full-frame images",
   "upload_type": "dataset",
-  "description": "<p>Version 4, 13 December 2026: 23 stars, 6 of them new in this version.</p><p>The catalogue of new eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, an automated search of TESS light curves. Each star is listed in stars.csv with its Gaia DR3 and TIC names, position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds its folded TESS light curve. README.md describes the search, the checks and the columns.</p><p>Version 1 (12 stars) was archived separately: 10.5281/zenodo.25124032.</p><p>Project page: https://stardiscovery.ai/</p>",
+  "description": "<p>Version 5, 13 December 2026: 27 stars, 4 of them new in this version.</p><p>The catalogue of new eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, an automated search of TESS light curves. Each star is listed in stars.csv with its Gaia DR3 and TIC names, position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds its folded TESS light curve. README.md describes the search, the checks and the columns.</p><p>Version 1 (12 stars) was archived separately: 10.5281/zenodo.25124032.</p><p>Project page: https://stardiscovery.ai/</p>",
   "creators": [
     {
       "name": "Star Discovery AI"
@@ -27,5 +27,5 @@
       "relation": "isDocumentedBy"
     }
   ],
-  "version": "4"
+  "version": "5"
 }
