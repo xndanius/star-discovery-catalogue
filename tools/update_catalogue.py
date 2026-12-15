@@ -2,16 +2,24 @@
 """Bring this catalogue up to date with the one that stardiscovery.ai publishes.
 
 The workflow .github/workflows/publish.yml runs this once a day. It reads the manifest at
-https://stardiscovery.ai/catalogue/manifest.json, which points to the full stars.csv and to each
-star's phase plot with its checksum. Stars already in this repository are never changed or removed:
-new stars are added at the end of stars.csv with their phase plots, the version in .zenodo.json goes
-up by one and the README's list of versions gets a line. When there is something new, it prints
-"version=<n>" for the workflow and writes the release notes; otherwise it prints nothing.
+https://stardiscovery.ai/catalogue/manifest.json, which points to two tables and to each star's phase plot
+with its checksum:
 
-It stops with an error, and so publishes nothing, when a star already published is missing from the
-site's catalogue, when the columns change, when a phase plot does not match its checksum, or when more
-than MAX_NEW stars arrive at once. GitHub then emails the repository owner that the job failed.
-The manifest's "publish": false pauses it.
+  stars.csv                     the eclipsing binaries we found first;
+  found_earlier_by_others.csv   stars our search found on its own, but that others recorded first:
+                                who was first, when, and how much earlier than us (since version 8).
+
+Rows of stars.csv are never changed by this job. A new star is added at the end, with its phase plot.
+A star leaves stars.csv only when the site lists it in the manifest's "moved_to_earlier" and in
+found_earlier_by_others.csv: an earlier record of its signal turned up after we published it.
+found_earlier_by_others.csv is replaced by the site's copy whenever it changes, checked against its SHA-256.
+When anything changed, the version in .zenodo.json goes up by one, the README's list of versions gets a line,
+and it prints "version=<n>" for the workflow and writes the release notes; otherwise it prints nothing.
+
+It stops with an error, and so publishes nothing, when a star already published is missing from the site's
+catalogue without being moved, when the columns change, when a file does not match its checksum, when a star
+would be in both tables, or when more than MAX_NEW stars arrive or more than MAX_MOVED leave at once. GitHub
+then emails the repository owner that the job failed. The manifest's "publish": false pauses it.
 
 Test: CATALOGUE_MANIFEST=file:///path/to/manifest.json python3 tools/update_catalogue.py --notes /tmp/notes.md
 """
@@ -28,14 +36,19 @@ import urllib.request
 MANIFEST = os.environ.get("CATALOGUE_MANIFEST", "https://stardiscovery.ai/catalogue/manifest.json")
 SITE = "https://stardiscovery.ai/"
 MAX_NEW = 50
+MAX_MOVED = 20
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARK = "<!-- The daily job adds each new version above this line. -->"
+EARLIER = "found_earlier_by_others.csv"
 DESCRIPTION = (
-    "<p>Version {version}, {date}: {total} stars, {new} of them new in this version.</p>"
-    "<p>The catalogue of new eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, "
-    "an automated search of TESS light curves. Each star is listed in stars.csv with its Gaia DR3 and TIC names, "
-    "position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds its "
-    "folded TESS light curve. README.md describes the search, the checks and the columns.</p>"
+    "<p>Version {version}, {date}: {total} stars we found first, {new} of them new in this version; "
+    "{earlier} stars that our search found on its own but that others recorded first.</p>"
+    "<p>The catalogue of eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, "
+    "an automated search of TESS light curves. stars.csv lists the stars we found first, with their Gaia DR3 and TIC "
+    "names, position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds "
+    "their folded TESS light curves. found_earlier_by_others.csv lists the stars our search found on its own but that "
+    "others recorded first: who was first, when, what they recorded, and how much earlier than us. README.md describes "
+    "the search, the checks and the columns.</p>"
     "<p>Version 1 (12 stars) was archived separately: 10.5281/zenodo.25124032.</p>"
     "<p>Project page: https://stardiscovery.ai/</p>"
 )
@@ -62,7 +75,7 @@ def long_date(d):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Add the new stars from stardiscovery.ai to this catalogue.")
+    ap = argparse.ArgumentParser(description="Bring this catalogue up to date with stardiscovery.ai.")
     ap.add_argument("--notes", required=True, help="where to write the release notes")
     a = ap.parse_args()
 
@@ -79,19 +92,44 @@ def main():
     if site_cols != cols:
         sys.exit("the columns of stars.csv differ on stardiscovery.ai; a person should look first")
 
+    # The second table: stars that others recorded first.
+    earlier_text, earlier_rows = None, []
+    if man.get("earlier_csv"):
+        data = fetch(man["earlier_csv"])
+        if hashlib.sha256(data).hexdigest() != man.get("earlier_sha256"):
+            sys.exit(f"{EARLIER} does not match its checksum")
+        earlier_text = data.decode("utf-8")
+        ecols, earlier_rows = table(earlier_text)
+        for c in ("gaia_dr3", "first_record_by", "first_record_date", "they_were_first_by"):
+            if c not in ecols:
+                sys.exit(f"{EARLIER} on stardiscovery.ai has no column {c}; a person should look first")
+    earlier_ids = {r["gaia_dr3"] for r in earlier_rows}
+    may_move = set(man.get("moved_to_earlier") or []) & earlier_ids
+
+    site_ids = {r["gaia_dr3"] for r in site_rows}
     known = {r["gaia_dr3"] for r in rows}
-    lost = sorted(known - {r["gaia_dr3"] for r in site_rows})
+    lost = sorted(g for g in known - site_ids if g not in may_move)
     if lost:
         sys.exit("stars already published are missing on stardiscovery.ai: " + ", ".join(lost))
+    moved = [r for r in rows if r["gaia_dr3"] not in site_ids]
+    if len(moved) > MAX_MOVED:
+        sys.exit(f"{len(moved)} stars would leave stars.csv at once, more than {MAX_MOVED}; a person should look first")
     new = [r for r in site_rows if r["gaia_dr3"] not in known]
-    if not new:
-        print("no new stars", file=sys.stderr)
-        return
     ids = [r["gaia_dr3"] for r in new]
     if len(set(ids)) != len(ids):
         sys.exit("a new star appears twice in stars.csv on stardiscovery.ai")
+    both = sorted(set(ids) & earlier_ids)
+    if both:
+        sys.exit("stars in both stars.csv and " + EARLIER + " on stardiscovery.ai: " + ", ".join(both))
     if len(new) > MAX_NEW:
         sys.exit(f"{len(new)} new stars at once, more than {MAX_NEW}; a person should look first")
+
+    epath = os.path.join(HERE, EARLIER)
+    old_earlier = open(epath, encoding="utf-8", newline="").read() if os.path.exists(epath) else None
+    earlier_changed = earlier_text is not None and earlier_text != old_earlier
+    if not new and not moved and not earlier_changed:
+        print("nothing new", file=sys.stderr)
+        return
 
     # Every check first, then the writes: a failure leaves the repository as it was.
     plots = {p["file"]: p for p in man.get("plots", [])}
@@ -118,7 +156,9 @@ def main():
         z = json.load(fh)
 
     version = int(z.get("version") or 1) + 1
-    total = len(rows) + len(new)
+    kept = [r for r in rows if r["gaia_dr3"] in site_ids]
+    total = len(kept) + len(new)
+    n_earlier = len(earlier_rows) if earlier_text is not None else 0
     today = long_date(datetime.datetime.now(datetime.timezone.utc).date())
 
     os.makedirs(os.path.join(HERE, "phase_plots"), exist_ok=True)
@@ -126,25 +166,47 @@ def main():
         with open(os.path.join(HERE, "phase_plots", name), "wb") as fh:
             fh.write(data)
     eol = "\r\n" if "\r\n" in text else "\n"
-    with open(path, "a", encoding="utf-8", newline="") as fh:
-        if text and not text.endswith("\n"):
-            fh.write(eol)
-        csv.DictWriter(fh, fieldnames=cols, lineterminator=eol).writerows(new)
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator=eol)
+        w.writeheader()
+        w.writerows(kept + new)
+    if earlier_changed:
+        with open(epath, "w", encoding="utf-8", newline="") as fh:
+            fh.write(earlier_text)
 
     z["version"] = str(version)
-    z["description"] = DESCRIPTION.format(version=version, date=today, total=total, new=len(new))
+    z["description"] = DESCRIPTION.format(version=version, date=today, total=total, new=len(new), earlier=n_earlier)
     with open(zpath, "w", encoding="utf-8") as fh:
         json.dump(z, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
+    line = f"- Version {version}, {today}: {total} stars, {len(new)} new"
+    if moved:
+        line += f", {len(moved)} moved to {EARLIER}"
+    if earlier_changed:
+        line += f"; {EARLIER}: {n_earlier} stars"
     with open(readme_path, "w", encoding="utf-8") as fh:
-        fh.write(readme.replace(MARK, f"- Version {version}, {today}: {total} stars, {len(new)} new.\n{MARK}", 1))
+        fh.write(readme.replace(MARK, f"{line}.\n{MARK}", 1))
 
-    word = "star" if len(new) == 1 else "stars"
-    notes = [f"{len(new)} new eclipsing binary {word}, {total} in the catalogue.", "",
-             "| No. | Gaia DR3 | TIC | Type | Period (days) | Found |", "|---|---|---|---|---|---|"]
-    notes += [f"| {r['registry_no'] or '-'} | {r['gaia_dr3']} | {r['tic']} | {r['type']} | {r['period_d']} | {r['found']} |"
-              for r in new]
-    notes += ["", "Zenodo archives this release with its own DOI."]
+    notes = []
+    if new:
+        word = "star" if len(new) == 1 else "stars"
+        notes += [f"{len(new)} new eclipsing binary {word}, {total} in stars.csv.", "",
+                  "| No. | Gaia DR3 | TIC | Type | Period (days) | Found |", "|---|---|---|---|---|---|"]
+        notes += [f"| {r['registry_no'] or '-'} | {r['gaia_dr3']} | {r['tic']} | {r['type']} | {r['period_d']} | {r['found']} |"
+                  for r in new]
+        notes += [""]
+    if moved:
+        why = {r["gaia_dr3"]: r for r in earlier_rows}
+        notes += [f"{len(moved)} stars moved from stars.csv to {EARLIER}: an earlier record of their signal turned up after we published them.", "",
+                  "| No. | Gaia DR3 | First recorded by | Date | How much earlier |", "|---|---|---|---|---|"]
+        notes += [f"| {r['registry_no'] or '-'} | {r['gaia_dr3']} | {why[r['gaia_dr3']]['first_record_by']} | "
+                  f"{why[r['gaia_dr3']].get('first_record_date_text') or why[r['gaia_dr3']]['first_record_date']} | "
+                  f"{why[r['gaia_dr3']]['they_were_first_by']} |" for r in moved]
+        notes += [""]
+    if earlier_changed:
+        notes += [f"{EARLIER}: {n_earlier} stars that our search found on its own but that others recorded first, "
+                  "with who was first, when, and how much earlier than us.", ""]
+    notes += ["Zenodo archives this release with its own DOI."]
     with open(a.notes, "w", encoding="utf-8") as fh:
         fh.write("\n".join(notes) + "\n")
     print(f"version={version}")
