@@ -1,7 +1,7 @@
 {
   "title": "Eclipsing binary stars found in TESS full-frame images by Star Discovery AI",
   "upload_type": "dataset",
-  "description": "<p>Version 10, 16 December 2026: 54 stars we found first, 18 of them new in this version; 178 stars that our search found on its own but that others recorded first.</p><p>The catalogue of eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, an automated search of TESS light curves. stars.csv lists the stars we found first, with their Gaia DR3 and TIC names, position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds their folded TESS light curves. found_earlier_by_others.csv lists the stars our search found on its own but that others recorded first: who was first, when, what they recorded, and how much earlier than us. README.md describes the search, the checks and the columns.</p><p>Version 1 (12 stars) was archived separately: 10.5281/zenodo.25124032.</p><p>Project page: https://stardiscovery.ai/</p>",
+  "description": "<p>Version 11, 17 December 2026: 59 stars we found first, 5 of them new in this version; 181 stars that our search found on its own but that others recorded first.</p><p>The catalogue of eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, an automated search of TESS light curves. stars.csv lists the stars we found first, with their Gaia DR3 and TIC names, position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds their folded TESS light curves. found_earlier_by_others.csv lists the stars our search found on its own but that others recorded first: who was first, when, what they recorded, and how much earlier than us. README.md describes the search, the checks and the columns.</p><p>Version 1 (12 stars) was archived separately: 10.5281/zenodo.25124032.</p><p>Project page: https://stardiscovery.ai/</p>",
   "creators": [
     {
       "name": "Star Discovery AI"
@@ -27,5 +27,5 @@
       "relation": "isDocumentedBy"
     }
   ],
-  "version": "10"
+  "version": "11"
 }

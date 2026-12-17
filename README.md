@@ -24,6 +24,7 @@ and are published on stardiscovery.ai, it adds them here and makes a release.
 - Version 8, 15 December 2026: 37 stars, 7 new, 13 moved to found_earlier_by_others.csv; found_earlier_by_others.csv: 174 stars.
 - Version 9, 16 December 2026: 36 stars, 0 new, 1 moved to found_earlier_by_others.csv; found_earlier_by_others.csv: 175 stars.
 - Version 10, 16 December 2026: 54 stars, 18 new; found_earlier_by_others.csv: 178 stars.
+- Version 11, 17 December 2026: 59 stars, 5 new; found_earlier_by_others.csv: 181 stars.
 <!-- The daily job adds each new version above this line. -->
 
 ## Corrections in version 8 (15 December 2026)
