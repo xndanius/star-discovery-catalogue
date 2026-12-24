@@ -26,7 +26,44 @@ and are published on stardiscovery.ai, it adds them here and makes a release.
 - Version 10, 16 December 2026: 54 stars, 18 new; found_earlier_by_others.csv: 178 stars.
 - Version 11, 17 December 2026: 59 stars, 5 new; found_earlier_by_others.csv: 181 stars.
 - Version 12, 17 December 2026: 59 stars, 0 new; found_earlier_by_others.csv: 183 stars.
+- Version 13, 24 December 2026: 57 stars, 0 new, 2 moved to found_earlier_by_others.csv; found_earlier_by_others.csv: 185 stars; eclipse depths of 16 stars corrected.
 <!-- The daily job adds each new version above this line. -->
+
+## Corrections in version 13 (24 December 2026)
+1. The eclipse depths of 16 stars are corrected. Nos. 0008, 0009, 0010 and 0021 are no longer in stars.csv; their depths stood in earlier versions up to 7.
+
+| No. | Gaia DR3 | Main eclipse, before (%) | Main eclipse, now (%) | Second, before (%) | Second, now (%) |
+|---|---|---|---|---|---|
+| 0007 | 3230157943120758784 | 2.5 | 3.6 ± 0.3 | - | - |
+| 0008 | 5093360317138750848 | 3.7 | 5.7 ± 0.5 | - | - |
+| 0009 | 2458601050174356608 | 1.6 | 2.3 ± 0.2 | - | - |
+| 0010 | 2381879327811073408 | 4.1 | 3.0 ± 0.3 | 1.1 | 0.7 ± 0.2 |
+| 0011 | 3233132740549182080 | 4.2 | 7.5 ± 0.6 | - | - |
+| 0014 | 2260418855273395328 | 18.4 | 15 ± 2 | 5.9 | 4.3 ± 0.7 |
+| 0015 | 1715620803736846848 | 4.3 | 5.6 ± 0.5 | 2.6 | 2.0 ± 0.3 |
+| 0016 | 1072206772624577920 | 11.9 | 9 ± 1 | 11.8 | 8.6 ± 0.9 |
+| 0018 | 6517499866796666624 | 33.3 | 50 (47-50) | 33.0 | 48 (45-50) |
+| 0021 | 2384348487329939712 | 2.0 | 2.7 ± 0.2 | 0.65 | 1.0 ± 0.1 |
+| 0024 | 3262262136462358784 | 16.0 | 24.5 ± 2 | 10.8 | 20 ± 1.5 |
+| 0033 | 6185161546608438528 | 59.2 | 53 ± 4 | 45.6 | 38 ± 4 |
+| 0050 | 2874147760357246592 | 5.4 | 8.1 ± 0.6 | 5.0 | 8.0 ± 0.6 |
+| 0051 | 498878391511605632 | 4.9 | 3.8 ± 0.4 | - | - |
+| 0055 | 898825299437623552 | 31.7 | 37 ± 4 | 28.9 | 34.5 ± 3 |
+| 0058 | 312335626698302976 | 60.2 | 49 ± 4 | 37.3 | 30 ± 3 |
+
+**Why.** Most of the first depths came from one of the two TGLC light curves of each star, the one made by fitting star images (PSF), usually from one or two TESS sectors. In single sectors its brightness scale is often off by about 20%. We measured every TESS visit we had on file in four light curves: both TGLC light curves and two of our own from the TESS images. One eclipse shape per star was fitted to all of them, with the blurring by the exposure time removed. Where Gaia DR4 or ZTF caught eclipses, we compared with them too. The overall brightness scale is good to about 7%. The periods stand. We found no real change of depth in any of these stars.
+
+2. Two remarks change with the depths. The companion of No. 0051 is about 1.1 times the size of Jupiter (before: 1.3). The two stars of No. 0058 are no longer said to be nearly equal in size: their depths add up to about 79%, not 97%.
+
+3. **Which star is eclipsed.** For four entries the light we measure is a blend, and the eclipses probably do not belong to the bright star that we named. In ordinary pairs ZTF sees almost the same depth as TESS; in these four the eclipses are much shallower in green and red light.
+- No. 0057 (Gaia DR3 1088049670029080832): **not the named star.** It stays steady in Gaia's sharp G images through 14 visits during eclipses, while Gaia's red channel, which takes in the surroundings, dims. The source is probably Gaia DR4 1088049670031227520, 0.39 arcsec away. We are not sure: it looks slightly too faint for the full depth. Our earlier remark that this star is too faint to make the eclipses is withdrawn. The depths of 3.7% and 2.8% stand.
+- No. 0015 (Gaia DR3 1715620803736846848): very probably Gaia DR4 1715620808034114048, 0.34 arcsec away. That star was fainter at all three Gaia visits during eclipses, by about a quarter to nearly a half. The named star stays steady in Gaia's sharp images.
+- No. 0008 (Gaia DR3 5093360317138750848): probably a close pair of small red stars. Gaia DR4 gives the named star a 625-day orbit with a companion of about 0.8 solar masses, which could be that pair. A planet is therefore unlikely, and we withdraw the companion size of at least 1.2 Jupiters. The period would be twice as long if the two red stars hide each other alike.
+- No. 0050 (Gaia DR3 2874147760357246592): probably a redder, fainter pair beside a brighter third star. This rests on the colour of the eclipses and on Gaia's poor position fit; no separate star is seen.
+
+4. The phase plots of the 16 stars are redrawn from the TGLC aperture light curve on the corrected scale. They look slightly shallower than the listed depths, because each TESS image adds up 30 minutes of light.
+
+5. Nos. 0068 and 0069 move from stars.csv to found_earlier_by_others.csv. The automatic catalogue of IJspeert et al. (2024, A&A 691, A242; 19 November 2024) already listed both as eclipsing binaries, about two years before us. The same catalogue had also listed Nos. 0021, 0027 and 0028, so found_earlier_by_others.csv now names it as their first record.
 
 ## Corrections in version 8 (15 December 2026)
 1. Thirteen stars move from stars.csv to found_earlier_by_others.csv, because an earlier record of their signal turned
@@ -72,7 +109,7 @@ of stars, and each candidate then goes through the checks below.
 registry_no (the star's number at Star Discovery AI), gaia_dr3, tic, remark;
 ra_deg, dec_deg (Gaia DR3, ICRS) and ra_hms, dec_dms; type (EA: Algol type, EB: beta Lyrae type);
 period_d; epoch_min_bjd (time of primary minimum, BJD_TDB); eclipse_duration_d and _pct; depth1, depth2 (fraction of
-the light lost at primary and secondary minimum, TESS band); phase2 (phase of the secondary minimum);
+the light lost at primary and secondary minimum, TESS band, with the blurring by the exposure time removed); phase2 (phase of the secondary minimum);
 tmag_max, tmag_min1, tmag_min2 (TESS magnitudes); gaia_g; tess_sector; found (date); registry_page (the star's page).
 
 Stars are only ever added to stars.csv. A star leaves it only when an earlier record of its signal turns up; it then
