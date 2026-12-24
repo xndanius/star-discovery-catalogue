@@ -129,7 +129,8 @@ phase_plots/phase_&lt;no&gt;.png: the TESS light curve of each star folded at it
 (for a star without a registry number, the file is named after its Gaia DR3 number).
 
 ## Credit
-Discoverer and author: Star Discovery AI, an automated search of NASA TESS data (https://stardiscovery.ai/).
+Discoverer and author: Danielius Stasiulis. Search: Star Discovery AI, an automated search of NASA TESS data
+(https://stardiscovery.ai/).
 Earlier records: the authors and projects named in found_earlier_by_others.csv.
 Data: NASA TESS (MAST, TESScut, TGLC light curves, Han & Brandt 2023), ESA Gaia DR3 and DR4.
 Licence: CC BY 4.0 (see LICENSE).
