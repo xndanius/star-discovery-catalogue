@@ -5,8 +5,8 @@ Star Discovery AI · https://stardiscovery.ai/
 This repository is the catalogue of eclipsing binary stars found by Star Discovery AI, an automated search of
 NASA TESS data. Since version 8 it has two tables:
 
-- **stars.csv**: the stars we found first. Before a star is listed here we look for any earlier record of its
-  signal, and we found none.
+- **stars.csv**: the stars for which we found no earlier report. Before a star is listed here we look for any earlier
+  record of its signal. We cannot read every list, so this does not prove that we were first.
 - **found_earlier_by_others.csv**: stars our search found on its own, but that someone else recorded first: who
   was first, when, what they recorded, and how much earlier than us.
 
@@ -27,7 +27,47 @@ and are published on stardiscovery.ai, it adds them here and makes a release.
 - Version 11, 17 December 2026: 59 stars, 5 new; found_earlier_by_others.csv: 181 stars.
 - Version 12, 17 December 2026: 59 stars, 0 new; found_earlier_by_others.csv: 183 stars.
 - Version 13, 24 December 2026: 57 stars, 0 new, 2 moved to found_earlier_by_others.csv; found_earlier_by_others.csv: 185 stars; eclipse depths of 16 stars corrected.
+- Version 14, 26 December 2026: 34 stars, 0 new, 23 moved to found_earlier_by_others.csv; found_earlier_by_others.csv: 208 stars.
 <!-- The daily job adds each new version above this line. -->
+
+## Corrections in version 14 (26 December 2026)
+1. **Twenty-three stars move from stars.csv to found_earlier_by_others.csv.** Others had them in public tables before we published them, and we had missed it. Earlier versions listed them among the stars we found first; that was wrong. We found them on our own, but the credit for the first record belongs to the authors below. The measurements do not change.
+
+| No. | Gaia DR3 | First recorded by | Public since | What they recorded | Their period |
+|---|---|---|---|---|---|
+| 0006 | 3188917632784863744 | Montes 2026, EMONT catalogue of eclipsing binaries (https://doi.org/10.5281/zenodo.24886983) | 7 December 2026 | automatic eclipsing-binary detection (EMONT V70350) | theirs is 4/3 of ours; the eclipse is as deep |
+| 0013 | 2983560815273107584 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.15170770) | 7 April 2025 | computer class: eclipsing (0.52, the higher of its two methods), variable (0.74), without our period | another one |
+| 0015 | 1715620803736846848 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.18891510) | 6 March 2026 | a period only; not called eclipsing | same period |
+| 0016 | 1072206772624577920 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.10903800) | 1 April 2024 | a period only; not called variable (0.19) | same period |
+| 0020 | 6629225091585064576 | Montes 2026, EMONT catalogue of eclipsing binaries (https://doi.org/10.5281/zenodo.24886983) | 7 December 2026 | automatic eclipsing-binary detection (EMONT V72049) | theirs is 4/5 of ours; the eclipse is as deep |
+| 0022 | 3190598270667556480 | Montes 2026, EMONT catalogue of eclipsing binaries (https://doi.org/10.5281/zenodo.24886983) | 7 December 2026 | automatic eclipsing-binary detection (EMONT V70356) | half of ours |
+| 0024 | 3262262136462358784 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.13973794) | 22 October 2024 | computer class: eclipsing (0.92, the higher of its two methods), variable (0.97), without our period | another one |
+| 0034 | 6185676530367474048 | Arevalo et al. 2026, classes of variable stars in ZTF (A&A 705, A247; https://arxiv.org/abs/2510.06898) | 14 September 2026 | computer class: eclipsing, type EA (probability 0.78) | none given |
+| 0035 | 3496881356436258560 | Arevalo et al. 2026, classes of variable stars in ZTF (A&A 705, A247; https://arxiv.org/abs/2510.06898) | 14 September 2026 | computer class: eclipsing, type EA (probability 0.62) | none given |
+| 0042 | 5567433722029931776 | Boyle, Bouma and Mann 2026, TARS rotation periods from TESS (https://doi.org/10.5281/zenodo.19917941) | 30 April 2026 | rotation period, not called eclipsing | half of ours |
+| 0045 | 3568586453918704384 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.17156386) | 19 September 2025 | computer class: eclipsing (0.81, the higher of its two methods), variable (0.80), without our period | another one |
+| 0048 | 3581353227025728768 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.18891510) | 6 March 2026 | computer class: eclipsing (0.71, the higher of its two methods), variable (0.99), without our period | another one |
+| 0049 | 1359858221544957824 | Montes 2026, EMONT catalogue of eclipsing binaries (https://doi.org/10.5281/zenodo.24886983) | 7 December 2026 | automatic eclipsing-binary detection (EMONT V64287) | same period |
+| 0050 | 2874147760357246592 | Olmschenk et al. 2024, short-period variables in TESS (AJ 168, 83) | 3 March 2025 | short-period variable star, not called eclipsing | half of ours |
+| 0053 | 886821621759962880 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.15740806) | 25 June 2025 | computer class: variable (0.92), not called eclipsing (0.15) | same period |
+| 0054 | 2917215836979195520 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.15170770) | 7 April 2025 | computer class: eclipsing (0.64, the higher of its two methods), variable (0.60), without our period | another one |
+| 0055 | 898825299437623552 | Montes 2026, EMONT catalogue of eclipsing binaries (https://doi.org/10.5281/zenodo.24886983) | 7 December 2026 | automatic eclipsing-binary detection (EMONT V51194) | same period |
+| 0056 | 6223913735147170688 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.18891510) | 6 March 2026 | computer class: eclipsing (0.89, the higher of its two methods), variable (0.92), without our period | another one |
+| 0057 | 1088049670029080832 | Healy et al. 2024, SCoPe table of variable stars in ZTF (ApJS 272, 14; https://doi.org/10.5281/zenodo.15740806) | 25 June 2025 | computer class: variable (0.94), not called eclipsing (0.24) | half of ours |
+| 0058 | 312335626698302976 | Montes 2026, EMONT catalogue of eclipsing binaries (https://doi.org/10.5281/zenodo.24886983) | 7 December 2026 | automatic eclipsing-binary detection (EMONT V95406) | same period |
+| 0059 | 4569060877496060032 | Montes 2026, EMONT catalogue of eclipsing binaries (https://doi.org/10.5281/zenodo.24886983) | 7 December 2026 | automatic eclipsing-binary detection (EMONT V55531) | same period |
+| 0062 | 897952390284225024 | Montes 2026, EMONT catalogue of eclipsing binaries (https://doi.org/10.5281/zenodo.24886983) | 7 December 2026 | automatic eclipsing-binary detection (EMONT V93830) | same period |
+| 0071 | 5512773425603556096 | Kliapets et al. 2026, classes of stars in the first PLATO field (https://arxiv.org/abs/2604.12758; https://doi.org/10.5281/zenodo.20699361) | 15 June 2026 | computer class: eclipsing in 1 of 5 months of light, without our period | another one |
+
+   The weakest cases are No. 0013, which one of SCoPe's two methods gave a chance of 52% of being eclipsing, and No. 0071, which a program called eclipsing in one of five months of light. The date is that of the first version of each table in which we found the star; EMONT and SCoPe grew from version to version.
+
+2. **The rule.** We now count a star as recorded first by others when an earlier public table gives its period, half or twice of it, or calls it eclipsing, even if only a computer program did. That includes the class tables of SCoPe, ZTF, the first PLATO field, TARS and EMONT, which our first checks had left out.
+
+3. **The words.** This catalogue no longer says that we found a star first. For the 34 stars in stars.csv we found no earlier report. We could not read everything. Not read: the NASA ADS paper search, the ExoFOP site itself (we read public copies of 8 and 24 December 2026), the NASA Exoplanet Archive, VarWISE and OpenOrbit. Read only in part: about 380 Zenodo files that were refused to our program, and very large files of light curves, models and pictures. An earlier record could still turn up there.
+
+4. **The count.** Of the 72 numbered stars, 37 were recorded first by others, and for 35 we know of no earlier record of the eclipses. stars.csv has 34 of these, because No. 0046 has stood in found_earlier_by_others.csv since version 9: others had flagged it as variable before us, without its period. One of SCoPe's two methods gave it an even chance (0.50) of being eclipsing, so it sits just at the limit of the rule above.
+
+5. The credit for the first record of No. 0041 (Gaia DR3 5476752668764666112) changes from Planodia (27 October 2026) to Kliapets et al. 2026 (https://doi.org/10.5281/zenodo.20699361, 15 June 2026), whose program classed it as eclipsing in all 20 months of light.
 
 ## Corrections in version 13 (24 December 2026)
 1. The eclipse depths of 16 stars are corrected. Nos. 0008, 0009, 0010 and 0021 are no longer in stars.csv; their depths stood in earlier versions up to 7.
@@ -95,13 +135,15 @@ of stars, and each candidate then goes through the checks below.
    there too, and the period is fitted over all of them.
 2. No brighter star lies close enough to cause them (Gaia DR3 and DR4, 30 arcseconds), or its own light curve shows
    no eclipse. Gaia DR4 sources that split the star are checked too.
-3. Nobody recorded the signal before us. We check the AAVSO Variable Star Index (VSX), the Gaia DR3 and DR4
+3. We look for an earlier record of the signal. We check the AAVSO Variable Star Index (VSX), the Gaia DR3 and DR4
    variability tables, the TESS eclipsing-binary catalogues (Prsa et al. 2022 and the live Villanova catalogue;
    Kostov et al. 2025; Liu et al. 2026), the ASAS-SN, ZTF, ATLAS, OGLE, CRTS and WISE variable-star lists, SIMBAD,
    NASA's TESS Objects of Interest and community candidates, NASA's TESS transit-search events, the T16 Planet Hunt
-   (Roth et al. 2026), RAVEN (Lafarga et al. 2026), Planodia, Eclipses by Appointment and the Skydex findings: by the
-   star's names and position, and in the transit-search lists also under every TESS star within 63 arcseconds, at the
-   period and its small multiples. A star with any earlier record goes to found_earlier_by_others.csv.
+   (Roth et al. 2026), RAVEN (Lafarga et al. 2026), Planodia, Eclipses by Appointment and the Skydex findings, and since
+   version 14 also EMONT, SCoPe, TARS, PRIMVS, the class tables of ZTF, ALeRCE and the first PLATO field, the OGLE
+   collection of November 2026 and public works on Zenodo and GitHub: by the star's names and position, and in the transit-search lists also under every TESS star within 63 arcseconds, at the
+   period and its small multiples. A star with any earlier record goes to found_earlier_by_others.csv. What we could not
+   read is named under "Corrections in version 14".
 4. The odd and even eclipses are compared. Where they differ, the period is twice the spacing of the eclipses.
    A second eclipse is searched at every phase. Where none is seen, the period given is the spacing of the eclipses.
 

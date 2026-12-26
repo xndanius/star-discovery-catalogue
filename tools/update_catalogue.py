@@ -5,7 +5,7 @@ The workflow .github/workflows/publish.yml runs this once a day. It reads the ma
 https://stardiscovery.ai/catalogue/manifest.json, which points to two tables and to each star's phase plot
 with its checksum:
 
-  stars.csv                     the eclipsing binaries we found first;
+  stars.csv                     the eclipsing binaries for which we found no earlier report;
   found_earlier_by_others.csv   stars our search found on its own, but that others recorded first:
                                 who was first, when, and how much earlier than us (since version 8).
 
@@ -41,10 +41,10 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARK = "<!-- The daily job adds each new version above this line. -->"
 EARLIER = "found_earlier_by_others.csv"
 DESCRIPTION = (
-    "<p>Version {version}, {date}: {total} stars we found first, {new} of them new in this version; "
+    "<p>Version {version}, {date}: {total} stars for which we found no earlier report, {new} of them added in this version; "
     "{earlier} stars that our search found on its own but that others recorded first.</p>"
     "<p>The catalogue of eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, "
-    "an automated search of TESS light curves. stars.csv lists the stars we found first, with their Gaia DR3 and TIC "
+    "an automated search of TESS light curves. stars.csv lists the stars for which we found no earlier report, with their Gaia DR3 and TIC "
     "names, position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds "
     "their folded TESS light curves. found_earlier_by_others.csv lists the stars our search found on its own but that "
     "others recorded first: who was first, when, what they recorded, and how much earlier than us. README.md describes "

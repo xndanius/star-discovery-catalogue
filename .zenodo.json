@@ -1,7 +1,7 @@
 {
   "title": "Eclipsing binary stars found in TESS full-frame images by Star Discovery AI",
   "upload_type": "dataset",
-  "description": "<p>Version 13, 24 December 2026: corrected eclipse depths for 16 stars, and a corrected note on which star is eclipsed for four. No new stars, 2 moved to found_earlier_by_others.csv: 57 stars we found first; 185 stars that our search found on its own but that others recorded first.</p><p>The catalogue of eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, an automated search of TESS light curves. stars.csv lists the stars we found first, with their Gaia DR3 and TIC names, position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds their folded TESS light curves. found_earlier_by_others.csv lists the stars our search found on its own but that others recorded first: who was first, when, what they recorded, and how much earlier than us. README.md describes the search, the checks and the columns.</p><p>Version 1 (12 stars) was archived separately: 10.5281/zenodo.25124032.</p><p>Project page: https://stardiscovery.ai/</p>",
+  "description": "<p>Version 14, 26 December 2026: 23 stars move to found_earlier_by_others.csv, because others had them in public tables before us. No new stars, no changed measurements. 34 stars for which we found no earlier report; 208 stars that our search found on its own but that others recorded first. Earlier versions called all stars in stars.csv first found by us; for these 23 that was wrong.</p><p>The catalogue of eclipsing binary stars found in NASA TESS full-frame images by Star Discovery AI, an automated search of TESS light curves. stars.csv lists the stars for which we found no earlier report, with their Gaia DR3 and TIC names, position, type, period, epoch of primary minimum, eclipse depths and TESS magnitudes; phase_plots/ holds folded TESS light curves. found_earlier_by_others.csv lists the stars our search found on its own but that others recorded first: who was first, when, what they recorded, and how much earlier than us. README.md describes the search, the checks and the columns.</p><p>We could not read everything. Not read: the NASA ADS paper search, the ExoFOP site itself (we read public copies of 8 and 24 December 2026), the NASA Exoplanet Archive, VarWISE and OpenOrbit. Read only in part: about 380 Zenodo files that were refused to our program, and very large files of light curves, models and pictures. An earlier record could still turn up there.</p><p>Version 1 (12 stars) was archived separately: 10.5281/zenodo.25124032.</p><p>Project page: https://stardiscovery.ai/</p>",
   "creators": [
     {
       "name": "Stasiulis, Danielius"
@@ -13,8 +13,7 @@
     "eclipsing binary stars",
     "variable stars",
     "TESS",
-    "Gaia DR3",
-    "new discoveries"
+    "Gaia DR3"
   ],
   "related_identifiers": [
     {
@@ -27,5 +26,5 @@
       "relation": "isDocumentedBy"
     }
   ],
-  "version": "13"
+  "version": "14"
 }
